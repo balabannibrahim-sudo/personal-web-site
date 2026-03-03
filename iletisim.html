@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim — Kişisel Web Sayfası</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    .contact-map-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      margin-top: 28px;
+    }
+    .contact-map-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    #contact-map {
+      width: 100%;
+      height: 320px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+   
+    <nav class="sidebar-nav">
+      <a href="index.html"><span class="nav-icon">🏠</span> Ana Sayfa</a>
+      <a href="hakkimda.html"><span class="nav-icon">👤</span> Hakkımda</a>
+      <a href="hobilerim.html"><span class="nav-icon">🎯</span> Hobilerim</a>
+      <a href="iletisim.html" class="active"><span class="nav-icon">✉️</span> İletişim</a>
+    </nav>
+   
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="page-hero">
+      <div class="page-eyebrow"></div>
+      <h1 class="page-title">İletişim <span>Bilgileri</span></h1>
+      <div class="title-line"></div>
+      <p class="page-lead">
+        Sorularınız, iş birlikleri veya sadece merhaba demek için bana ulaşabilirsiniz.
+      </p>
+    </section>
+
+    <!-- Contact info -->
+    <div class="card" style="margin-bottom:28px;animation:fadeUp 0.7s 0.2s both">
+      <div class="section-label">İletişim Kanalları</div>
+      <div class="section-title">Bana Ulaşın</div>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-icon-wrap">📧</div>
+          <div>
+            <div class="contact-label">E-posta</div>
+            <div class="contact-value">
+              <a href="mailto:ornek@csb.gov.tr">balabannibrahim@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-wrap">📍</div>
+          <div>
+            <div class="contact-label">Adres</div>
+            <div class="contact-value">
+              Mustafa Kemal, 2082. Cd. No:52<br>
+              06510 Çankaya / Ankara
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+        
+          <div>
+           
+          
+            </div>
+          </div>
+        </div>
+        
+          </div>
+        </div>
+      </div>
+
+      <!-- Address map -->
+      <div class="contact-map-label">Konumum</div>
+      <div class="contact-map-title">🏛️ Çevre, Şehircilik ve İklim Değişikliği Bakanlığı</div>
+      <div id="contact-map"></div>
+    </div>
+
+    <!-- Contact form -->
+    <div class="card" style="animation:fadeUp 0.7s 0.35s both">
+      <div class="section-label">Mesaj Gönder</div>
+      <div class="section-title">Bize Yazın</div>
+
+      <div id="form-success" style="display:none;text-align:center;padding:32px;color:var(--accent2);font-family:'Syne',sans-serif;font-size:1.2rem;">
+        ✅ Mesajınız alındı! En kısa sürede dönüş yapacağım.
+      </div>
+
+      <div id="contact-form">
+        <div class="form-group">
+          <label for="name">Adınız Soyadınız</label>
+          <input type="text" id="name" placeholder="Örn: Ahmet Yılmaz" />
+        </div>
+        <div class="form-group">
+          <label for="email">E-posta Adresiniz</label>
+          <input type="email" id="email" placeholder="ornek@mail.com" />
+        </div>
+        <div class="form-group">
+          <label for="subject">Konu</label>
+          <input type="text" id="subject" placeholder="Mesajınızın konusu" />
+        </div>
+        <div class="form-group">
+          <label for="message">Mesajınız</label>
+          <textarea id="message" placeholder="Mesajınızı buraya yazın…"></textarea>
+        </div>
+        <button class="btn" onclick="sendForm()">📨 Gönder</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // Ministry address coordinates (Mustafa Kemal Mah. 2082. Cd. No:52, Çankaya/Ankara)
+    const LAT = 39.9112;
+    const LNG = 32.7510;
+
+    const contactMap = L.map('contact-map').setView([LAT, LNG], 15);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(contactMap);
+
+    // Custom glowing marker
+    const markerIcon = L.divIcon({
+      html: `
+        <div style="position:relative;width:36px;height:36px">
+          <div style="
+            width:36px;height:36px;border-radius:50%;
+            background:linear-gradient(135deg,#ff6b35,#ff2d78);
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.1rem;
+            box-shadow:0 0 0 6px rgba(255,107,53,0.2),0 4px 16px rgba(255,107,53,0.5);
+            animation:pulse 2s infinite;
+          ">🏛️</div>
+        </div>
+        <style>
+          @keyframes pulse {
+            0%,100%{box-shadow:0 0 0 4px rgba(255,107,53,0.2),0 4px 16px rgba(255,107,53,0.5)}
+            50%{box-shadow:0 0 0 10px rgba(255,107,53,0.05),0 4px 24px rgba(255,107,53,0.6)}
+          }
+        </style>`,
+      className: '',
+      iconSize: [36, 36],
+      iconAnchor: [18, 18],
+      popupAnchor: [0, -22]
+    });
+
+    L.marker([LAT, LNG], { icon: markerIcon })
+      .addTo(contactMap)
+      .bindPopup(`
+        <div style="font-family:sans-serif;padding:4px">
+          <strong style="font-size:0.9rem">🏛️ Çevre, Şehircilik ve İklim Değişikliği Bakanlığı</strong><br>
+          <span style="font-size:0.8rem;color:#666">Mustafa Kemal, 2082. Cd. No:52<br>06510 Çankaya / Ankara</span>
+        </div>`)
+      .openPopup();
+
+    function sendForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) {
+        alert('Lütfen ad, e-posta ve mesaj alanlarını doldurun.');
+        return;
+      }
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hobilerim — Kişisel Web Sayfası</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    #map {
+      height: 500px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .map-coords {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html">🏠 Ana Sayfa</a>
+      <a href="hakkimda.html">👤 Hakkımda</a>
+      <a href="hobilerim.html" class="active">🎯 Hobilerim</a>
+      <a href="iletisim.html">✉️ İletişim</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <section class="page-hero">
+      <h1 class="page-title">Hobilerim
+      <div class="title-line"></div>
+    </section>
+
+    <!-- HOBİLER -->
+    <div class="grid-3" style="margin-bottom:40px">
+
+      <div class="hobby-card">
+        <span class="hobby-icon">🚵</span>
+        <div class="hobby-name">Kamp yapmak</div>
+      </div>
+
+      <div class="hobby-card">
+        <span class="hobby-icon">📸</span>
+        <div class="hobby-name">Fotoğrafçılık</div>
+      </div>
+
+      <div class="hobby-card">
+        <span class="hobby-icon">🎮</span>
+        <div class="hobby-name">Strateji Oyunları</div>
+      </div>
+
+      <div class="hobby-card">
+        <span class="hobby-icon">📚</span>
+        <div class="hobby-name">Kitap okumak</div>
+      </div>
+
+      <div class="hobby-card">
+        <span class="hobby-icon">✈️</span>
+        <div class="hobby-name">Seyahat</div>
+      </div>
+
+    </div>
+
+    <!-- HARİTA -->
+    <div>
+      <div class="section-label">Gezdiğim Şehirler</div>
+      <div class="section-title">Seyahat Haritam 🌍</div>
+
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;line-height:1.6">
+        Ziyaret ettiğim şehirler harita üzerinde işaretlenmiştir.
+        
+      </p>
+
+      <div id="map"></div>
+      <div class="map-coords" id="coords">
+        🖱️ 
+      </div>
+    </div>
+
+  </main>
+
+  <!-- LEAFLET -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    const map = L.map('map').setView([39, 35], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // REVİZE EDİLMİŞ İLLER
+    const places = [
+      { lat: 39.9208, lng: 32.8541, name: 'Ankara' },
+      { lat: 41.0082, lng: 28.9784, name: 'İstanbul' },
+      { lat: 40.4603, lng: 39.4810, name: 'Gümüşhane' },
+      { lat: 41.0027, lng: 39.7168, name: 'Trabzon' },
+      { lat: 37.7648, lng: 30.5566, name: 'Isparta' },
+      { lat: 36.8969, lng: 30.7133, name: 'Antalya' }
+    ];
+
+    places.forEach(p => {
+
+      const marker = L.marker([p.lat, p.lng]).addTo(map);
+
+      marker.bindPopup(`
+        <strong style="font-size:0.9rem">📍 ${p.name}</strong>
+      `);
+
+    });
+
+    // Harita tıklama koordinat gösterme
+    map.on('click', e => {
+      const { lat, lng } = e.latlng;
+      document.getElementById('coords').textContent =
+        `📍 Lat: ${lat.toFixed(5)}, Lng: ${lng.toFixed(5)}`;
+    });
+
+  </script>
+
+</body>
+</html>
